@@ -3,7 +3,7 @@ const { env } = require("./env");
 
 const corsPolicy = cors({
   origin: env.UI_URL,
-  method: ["GET", "POST", "PUT", "DELETE"],
+  methods: ["GET", "POST", "PUT", "DELETE"], //changed "method" to "methods"
   allowedHeaders: ["Content-Type", "Accept", "Origin", "X-CSRF-TOKEN"],
   credentials: true,
 });

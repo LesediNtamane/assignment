@@ -3,7 +3,7 @@ const { db } = require("./db");
 const { env } = require("./env");
 
 module.exports = {
-  cors: corsPolicy,
+  corsPolicy, //changed cors to corsPolicy
   db,
   env,
 };

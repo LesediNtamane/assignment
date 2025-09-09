@@ -5,11 +5,11 @@ dotenv.config();
 
 const { handle404Error, handleGlobalError, } = require("./middlewares");
 const { v1Routes } = require("./routes/v1");
-const { cors } = require("./config");
+const { corsPolicy } = require("./config"); //calling corsPolicy instead of cors
 const path = require("path");
 const app = express();
 
-app.use(cors)
+app.use(corsPolicy);
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use(cookieParser());
@@ -18,5 +18,6 @@ app.use("/api/v1", v1Routes);
 
 app.use(handle404Error);
 app.use(handleGlobalError);
+
 
 module.exports = { app };

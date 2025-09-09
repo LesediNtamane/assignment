@@ -86,7 +86,7 @@ export const NoticeForm: React.FC<Props> = ({
         sx={{ marginTop: '20px' }}
       />
       <TextField
-        {...register('content')}
+        {...register('description')} //previous code was registering "content" instead of "description" 
         error={Boolean(errors.description)}
         helperText={errors.description?.message}
         type='text'
